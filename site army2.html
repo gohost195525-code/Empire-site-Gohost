@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empire Galactique - Organisation & Formations</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #f5f5f5;
+    background-color: #000; /* Fond noir */
+  }
+
+  .page-background {
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #c0392b;
+  }
+  header h1 {
+    color: #c0392b;
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+  }
+
+  nav {
+    background-color: #111;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #c0392b;
+    margin-bottom: 20px;
+  }
+  nav button {
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+    border: 2px solid #c0392b;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+  nav button:hover {
+    background-color: #c0392b;
+    color: #fff;
+  }
+
+  section {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    display: none;
+    background-color: #111; /* Fond noir pour sections */
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  section.active {
+    display: block;
+  }
+
+  h2 { color: #c0392b; }
+  h3 { color: #e74c3c; }
+
+  .formation, .chapter, .specialization {
+    background-color: #1a1a1a;
+    padding: 15px;
+    margin: 10px 0;
+    border-left: 4px solid #c0392b;
+    border-radius: 5px;
+  }
+
+  ul { padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .chapter h4, .specialization h4 { cursor: pointer; margin: 0; }
+  .chapter-content, .special-content { display: none; margin-top: 10px; }
+
+  /* Carte de formation Aurek */
+  .aurek-map {
+    position: relative;
+    height: 250px;
+    background-color: #222;
+    margin: 10px 0;
+    border: 2px solid #c0392b;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .trooper {
+    width: 25px;
+    height: 25px;
+    background-color: #c0392b;
+    border-radius: 50%;
+    position: absolute;
+    text-align: center;
+    line-height: 25px;
+    font-size: 14px;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  .leader { border: 2px solid #fff; }
+  .gunner { background-color: #e67e22; }
+
+  .move-discreet { animation: discreetMove 2s infinite alternate; }
+
+  @keyframes discreetMove {
+    0% { left: 10px; }
+    100% { left: 20px; }
+  }
+
+</style>
+<script>
+  function showSection(id) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function toggleChapter(id) {
+    const content = document.getElementById(id);
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+  }
+</script>
+</head>
+<body>
+
+<div class="page-background">
+
+<header>
+  <h1>Empire Galactique – Organisation & Formations</h1>
+</header>
+
+<nav>
+  <button onclick="showSection('hierarchie')">Hiérarchie</button>
+  <button onclick="showSection('ecole')">École & Formations</button>
+  <button onclick="showSection('spec')">Spécialisations</button>
+  <button onclick="showSection('code')">Code Militaire</button>
+</nav>
+
+<!-- Hiérarchie -->
+<section id="hierarchie">
+  <h2>Hiérarchie Impériale</h2>
+  <h3>Haute instance impériale</h3>
+  <ul>
+    <li>Suprême Général</li>
+    <li>Grand Moff</li>
+  </ul>
+  <h3>Conseil des Moffs</h3>
+  <ul><li>Moff</li></ul>
+  <h3>Officier Supérieur</h3>
+  <ul><li>Général Impérial</li><li>Major Impérial</li></ul>
+  <h3>Officier</h3>
+  <ul><li>Capitaine Impérial</li><li>Lieutenant Impérial</li><li>Enseigne Impérial</li></ul>
+  <h3>Sous-Officier</h3>
+  <ul><li>Sergent-Chef</li><li>Sergent</li></ul>
+  <h3>Homme du Rang</h3>
+  <ul><li>Caporal</li><li>Soldat</li></ul>
+</section>
+
+<!-- École & Formations -->
+<section id="ecole">
+  <h2>École Militaire & Formations Aurek</h2>
+
+  <!-- Aurek-01 -->
+  <div class="formation">
+    <h3>Aurek-01 : Colonne Compacte</h3>
+    <div class="aurek-map">
+      <div class="trooper leader move-discreet" style="top:10px; left:10px;">L</div>
+      <div class="trooper" style="top:60px; left:10px;">2</div>
+      <div class="trooper" style="top:110px; left:10px;">3</div>
+      <div class="trooper" style="top:160px; left:10px;">4</div>
+      <div class="trooper gunner" style="top:210px; left:10px;">G</div>
+    </div>
+    <ul>
+      <li>Colonne serrée, <1m d’écart</li>
+      <li>Contact visuel et auditif permanent</li>
+      <li>Leader en tête, Gunner arrière pour reprise du commandement</li>
+      <li>Préparation au déploiement immédiat</li>
+      <li>Bascule en Aurek-02 ou Aurek-03 selon directives</li>
+    </ul>
+  </div>
+
+  <!-- Aurek-02 -->
+  <div class="formation">
+    <h3>Aurek-02 : Ligne de Feu</h3>
+    <div class="aurek-map">
+      <div class="trooper" style="top:50px; left:10px;">1</div>
+      <div class="trooper" style="top:50px; left:50px;">2</div>
+      <div class="trooper leader" style="top:50px; left:90px;">L</div>
+      <div class="trooper" style="top:50px; left:130px;">4</div>
+      <div class="trooper" style="top:50px; left:170px;">5</div>
+    </div>
+    <ul>
+      <li>Alignement horizontal, espacement 1–3 m</li>
+      <li>Leader au centre, position dynamique</li>
+      <li>Feu coordonné sur ordre vocal ou signal lumineux</li>
+      <li>Double ligne possible pour relais de tir</li>
+      <li>Repli en Aurek-01 en cas de percée ennemie</li>
+    </ul>
+  </div>
+
+  <!-- Aurek-03 -->
+  <div class="formation">
+    <h3>Aurek-03 : Pointe d’Assaut</h3>
+    <div class="aurek-map">
+      <div class="trooper leader" style="top:20px; left:90px;">L</div>
+      <div class="trooper" style="top:60px; left:60px;">2</div>
+      <div class="trooper" style="top:60px; left:120px;">3</div>
+      <div class="trooper" style="top:100px; left:30px;">4</div>
+      <div class="trooper" style="top:100px; left:150px;">5</div>
+    </div>
+    <ul>
+      <li>Chef en tête</li>
+      <li>Troopers en diagonale arrière gauche/droite</li>
+      <li>Annonce de position "Droite" ou "Gauche"</li>
+      <li>Maintien de la géométrie jusqu’au contact</li>
+      <li>Encerclement ou bascule rapide en ligne de feu/demi-cercle</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Spécialisations -->
+<section id="spec">
+  <h2>Spécialisations</h2>
+
+  <div class="specialization">
+    <h4 onclick="toggleChapter('franc')">Franc-tireur</h4>
+    <div class="special-content" id="franc">
+      <ul>
+        <li>Expert en tirs de précision à longue distance</li>
+        <li>Neutralisation de cibles prioritaires</li>
+        <li>Capable de se dissimuler et d’observer l’ennemi</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="specialization">
+    <h4 onclick="toggleChapter('airborn')">Airborn</h4>
+    <div class="special-content" id="airborn">
+      <ul>
+        <li>Parachutiste ou opérateur en insertion aérienne</li>
+        <li>Capacité de déploiement rapide derrière les lignes ennemies</li>
+        <li>Polyvalent en reconnaissance et sabotage</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="specialization">
+    <h4 onclick="toggleChapter('lourd')">Soldat Lourd</h4>
+    <div class="special-content" id="lourd">
+      <ul>
+        <li>Port d’armement lourd et équipements défensifs</li>
+        <li>Création de points de feu et couverture des alliés</li>
+        <li>Support offensif et défense stratégique sur le champ de bataille</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="specialization">
+    <h4 onclick="toggleChapter('medic')">Médecin</h4>
+    <div class="special-content" id="medic">
+      <ul>
+        <li>Soins d’urgence sur le terrain</li>
+        <li>Récupération et maintien de l’efficacité de l’unité</li>
+        <li>Connaissances tactiques pour se déplacer en zone de combat</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Code Militaire -->
+<section id="code">
+  <h2>Code Militaire Impérial</h2>
+
+  <div class="chapter"><h4 onclick="toggleChapter('chap1')">Chapitre I : Discipline</h4>
+    <div class="chapter-content" id="chap1">
+      <ul>
+        <li>Obéissance absolue aux ordres</li>
+        <li>Respect des grades et hiérarchie</li>
+        <li>Loyauté envers l’Empire avant tout</li>
+        <li>Signalement de tout manquement</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chapter"><h4 onclick="toggleChapter('chap2')">Chapitre II : Engagement & Combat</h4>
+    <div class="chapter-content" id="chap2">
+      <ul>
+        <li>Respect strict des formations Aurek</li>
+        <li>Protection des éléments critiques</li>
+        <li>Force proportionnée et coordonnée</li>
+        <li>Retraite stratégique ordonnée par le commandement</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chapter"><h4 onclick="toggleChapter('chap3')">Chapitre III : Promotions & Rétrogradations</h4>
+    <div class="chapter-content" id="chap3">
+      <ul>
+        <li>Promotions basées sur mérite et respect du Code</li>
+        <li>Infractions graves → rétrogradation</li>
+        <li>Dossiers archivés pour consultation des supérieurs</li>
+        <li>Distinctions honorifiques selon courage et discipline</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div> <!-- page-background -->
+
+</body>
+</html>
